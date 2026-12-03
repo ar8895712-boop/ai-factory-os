@@ -16,7 +16,7 @@ class MachineScenarioParamSchema(BaseModel):
     machine_id: int
     speed_factor: float = Field(default=1.0, ge=0.2, le=2.0)
     is_shutdown: bool = False
-    shutdown_duration_hours: float = Field(default=4.0, ge=0.5, le=48.0)
+    shutdown_duration_hours: float = Field(default=4.0, ge=0.0, le=48.0)
     shutdown_start_hour: float = Field(default=0.0, ge=0.0)
     shifted_to_machine_id: Optional[int] = None
 

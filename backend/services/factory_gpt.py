@@ -224,16 +224,17 @@ def tool_explain_prediction(machine_id: int) -> Dict[str, Any]:
         return {"error": f"Machine {machine_id} not found."}
     s = engine._build_machine_summary(machine_id)
     shap = s.get("shap_explanation", {})
+    top_drivers = shap.get("top_drivers") or shap.get("top_features") or []
     return {
         "machine_id": s["id"],
         "name": s["name"],
         "rul_predicted": s["rul_predicted"],
-        "top_feature_drivers": shap.get("top_features", []),
+        "top_feature_drivers": top_drivers,
         "explanation_summary": (
             f"Machine {s['name']} RUL is {s['rul_predicted']:.1f} cycles. "
-            f"Main negative driver is sensor {shap.get('top_features', [{}])[0].get('feature', 's11')} "
-            f"contributing {shap.get('top_features', [{}])[0].get('impact', 0):.1f} cycles."
-            if shap.get("top_features") else "Normal baseline sensor behavior."
+            f"Main driver is sensor {top_drivers[0].get('feature', 's11')} "
+            f"contributing {top_drivers[0].get('impact', 0):.1f} cycles."
+            if top_drivers else "Normal baseline sensor behavior."
         ),
     }
 

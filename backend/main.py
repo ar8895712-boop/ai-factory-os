@@ -104,6 +104,11 @@ if DIST_DIR.exists() and (DIST_DIR / "assets").exists():
     @app.get("/")
     def serve_frontend_index():
         return FileResponse(DIST_DIR / "index.html")
+
+    if (DIST_DIR / "favicon.png").exists():
+        @app.get("/favicon.png")
+        def serve_frontend_favicon():
+            return FileResponse(DIST_DIR / "favicon.png")
 else:
     @app.get("/", tags=["health"])
     def root():
