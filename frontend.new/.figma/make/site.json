@@ -1,0 +1,10 @@
+{
+  "description": "Monitor factory assets, predict equipment failures, investigate alerts, and simulate maintenance scenarios to reduce downtime and costs.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
